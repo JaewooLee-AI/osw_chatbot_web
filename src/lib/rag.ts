@@ -1,4 +1,5 @@
 import { embedQuery, generateAnswer } from "./ai";
+import { profileFromSettings } from "./embedding";
 import { buildHandoffButtons, HandoffButton } from "./handoff";
 import {
   BotSettings,
@@ -6,6 +7,7 @@ import {
   getApiKey,
   getImages,
   getProviderModel,
+  getSettings,
   logFallback,
    matchDocuments,
   MatchedDocument,
@@ -346,10 +348,13 @@ export async function searchDocuments(
   question: string,
   travelTypes?: string[] | null,
   matchCount: number = 10,
-  deadline?: number
+  deadline?: number,
+  settings?: BotSettings
 ): Promise<MatchedDocument[]> {
   const geminiKey = await getApiKey("gemini");
-  const vec = await embedQuery(question, geminiKey, deadline);
+  // 관리자 앱이 지식을 임베딩한 모델·방식과 같아야 한다 (DB 설정, 1분 캐시)
+  const profile = profileFromSettings(settings ?? (await getSettings(brand)));
+  const vec = await embedQuery(question, geminiKey, deadline, profile);
   const hits = await matchDocuments(brand, vec, question, matchCount, travelTypes);
   const vectorHits = hits
     .filter((h) => h.match_source === "vector")
@@ -389,7 +394,7 @@ export async function answerQuestion(params: {
 
   let hits: MatchedDocument[] = [];
   try {
-    hits = await searchDocuments(brand, searchQ, params.travelTypes, 10, params.deadline);
+    hits = await searchDocuments(brand, searchQ, params.travelTypes, 10, params.deadline, params.settings);
   } catch (err: any) {
     return {
       text: `잠시 검색 중 오류가 발생했습니다. 아래 상담 버튼으로 문의해 주시면 빠르게 안내드리겠습니다.`,

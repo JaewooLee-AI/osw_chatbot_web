@@ -8,6 +8,7 @@
  *   npm test
  */
 import { describe, expect, it } from "vitest";
+import { embedRequest, EmbedKind, EmbedStyle, styleFor } from "../src/lib/embedding";
 import { buildHandoffButtons } from "../src/lib/handoff";
 import {
   CLARIFY_TEXT,
@@ -63,5 +64,14 @@ describe("관리자 앱과 같은 답변 규칙", () => {
     const doc = cases.place_tokens[0].doc;
     expect(placeTokens(doc).slice(-3)).toEqual(["소라관", "호시관", "니지관"]);
     expect(mentionsDestination("호시관 석식 포함인가요?", doc.destination, placeTokens(doc))).toBe(true);
+  });
+
+  it("임베딩 요청 형식 (모델·방식별)", () => {
+    for (const c of cases.embed_requests) {
+      expect(embedRequest(c.text, c.kind as EmbedKind, { model: c.model, style: c.style as EmbedStyle })).toEqual(c.expected);
+    }
+    for (const [model, style] of Object.entries(cases.embed_style_for)) {
+      expect(styleFor(model)).toBe(style);
+    }
   });
 });

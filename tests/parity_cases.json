@@ -1922,6 +1922,222 @@
    "expected": "정확한 금액은 담당자가 확인합니다"
   }
  ],
+ "embed_requests": [
+  {
+   "model": "gemini-embedding-001",
+   "style": "task_type",
+   "kind": "query",
+   "text": "오사카 4명 얼마예요?",
+   "expected": {
+    "model": "models/gemini-embedding-001",
+    "content": {
+     "parts": [
+      {
+       "text": "오사카 4명 얼마예요?"
+      }
+     ]
+    },
+    "outputDimensionality": 1536,
+    "taskType": "RETRIEVAL_QUERY"
+   }
+  },
+  {
+   "model": "gemini-embedding-001",
+   "style": "task_type",
+   "kind": "query",
+   "text": "[FAQ] 공통 · 항공권 포함인가요?\n항공권은 포함되지 않습니다.",
+   "expected": {
+    "model": "models/gemini-embedding-001",
+    "content": {
+     "parts": [
+      {
+       "text": "[FAQ] 공통 · 항공권 포함인가요?\n항공권은 포함되지 않습니다."
+      }
+     ]
+    },
+    "outputDimensionality": 1536,
+    "taskType": "RETRIEVAL_QUERY"
+   }
+  },
+  {
+   "model": "gemini-embedding-001",
+   "style": "task_type",
+   "kind": "document",
+   "text": "오사카 4명 얼마예요?",
+   "expected": {
+    "model": "models/gemini-embedding-001",
+    "content": {
+     "parts": [
+      {
+       "text": "오사카 4명 얼마예요?"
+      }
+     ]
+    },
+    "outputDimensionality": 1536,
+    "taskType": "RETRIEVAL_DOCUMENT"
+   }
+  },
+  {
+   "model": "gemini-embedding-001",
+   "style": "task_type",
+   "kind": "document",
+   "text": "[FAQ] 공통 · 항공권 포함인가요?\n항공권은 포함되지 않습니다.",
+   "expected": {
+    "model": "models/gemini-embedding-001",
+    "content": {
+     "parts": [
+      {
+       "text": "[FAQ] 공통 · 항공권 포함인가요?\n항공권은 포함되지 않습니다."
+      }
+     ]
+    },
+    "outputDimensionality": 1536,
+    "taskType": "RETRIEVAL_DOCUMENT"
+   }
+  },
+  {
+   "model": "gemini-embedding-2",
+   "style": "prefix",
+   "kind": "query",
+   "text": "오사카 4명 얼마예요?",
+   "expected": {
+    "model": "models/gemini-embedding-2",
+    "content": {
+     "parts": [
+      {
+       "text": "task: search result | query: 오사카 4명 얼마예요?"
+      }
+     ]
+    },
+    "outputDimensionality": 1536
+   }
+  },
+  {
+   "model": "gemini-embedding-2",
+   "style": "prefix",
+   "kind": "query",
+   "text": "[FAQ] 공통 · 항공권 포함인가요?\n항공권은 포함되지 않습니다.",
+   "expected": {
+    "model": "models/gemini-embedding-2",
+    "content": {
+     "parts": [
+      {
+       "text": "task: search result | query: [FAQ] 공통 · 항공권 포함인가요?\n항공권은 포함되지 않습니다."
+      }
+     ]
+    },
+    "outputDimensionality": 1536
+   }
+  },
+  {
+   "model": "gemini-embedding-2",
+   "style": "prefix",
+   "kind": "document",
+   "text": "오사카 4명 얼마예요?",
+   "expected": {
+    "model": "models/gemini-embedding-2",
+    "content": {
+     "parts": [
+      {
+       "text": "title: none | text: 오사카 4명 얼마예요?"
+      }
+     ]
+    },
+    "outputDimensionality": 1536
+   }
+  },
+  {
+   "model": "gemini-embedding-2",
+   "style": "prefix",
+   "kind": "document",
+   "text": "[FAQ] 공통 · 항공권 포함인가요?\n항공권은 포함되지 않습니다.",
+   "expected": {
+    "model": "models/gemini-embedding-2",
+    "content": {
+     "parts": [
+      {
+       "text": "title: none | text: [FAQ] 공통 · 항공권 포함인가요?\n항공권은 포함되지 않습니다."
+      }
+     ]
+    },
+    "outputDimensionality": 1536
+   }
+  },
+  {
+   "model": "gemini-embedding-9",
+   "style": "prefix",
+   "kind": "query",
+   "text": "오사카 4명 얼마예요?",
+   "expected": {
+    "model": "models/gemini-embedding-9",
+    "content": {
+     "parts": [
+      {
+       "text": "task: search result | query: 오사카 4명 얼마예요?"
+      }
+     ]
+    },
+    "outputDimensionality": 1536
+   }
+  },
+  {
+   "model": "gemini-embedding-9",
+   "style": "prefix",
+   "kind": "query",
+   "text": "[FAQ] 공통 · 항공권 포함인가요?\n항공권은 포함되지 않습니다.",
+   "expected": {
+    "model": "models/gemini-embedding-9",
+    "content": {
+     "parts": [
+      {
+       "text": "task: search result | query: [FAQ] 공통 · 항공권 포함인가요?\n항공권은 포함되지 않습니다."
+      }
+     ]
+    },
+    "outputDimensionality": 1536
+   }
+  },
+  {
+   "model": "gemini-embedding-9",
+   "style": "prefix",
+   "kind": "document",
+   "text": "오사카 4명 얼마예요?",
+   "expected": {
+    "model": "models/gemini-embedding-9",
+    "content": {
+     "parts": [
+      {
+       "text": "title: none | text: 오사카 4명 얼마예요?"
+      }
+     ]
+    },
+    "outputDimensionality": 1536
+   }
+  },
+  {
+   "model": "gemini-embedding-9",
+   "style": "prefix",
+   "kind": "document",
+   "text": "[FAQ] 공통 · 항공권 포함인가요?\n항공권은 포함되지 않습니다.",
+   "expected": {
+    "model": "models/gemini-embedding-9",
+    "content": {
+     "parts": [
+      {
+       "text": "title: none | text: [FAQ] 공통 · 항공권 포함인가요?\n항공권은 포함되지 않습니다."
+      }
+     ]
+    },
+    "outputDimensionality": 1536
+   }
+  }
+ ],
+ "embed_style_for": {
+  "gemini-embedding-001": "task_type",
+  "gemini-embedding-2": "prefix",
+  "gemini-embedding-9": "prefix",
+  " gemini-embedding-2 ": "prefix"
+ },
  "handoff_buttons": [
   {
    "handoff": {},
