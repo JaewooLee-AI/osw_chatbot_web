@@ -3,10 +3,6 @@ import { createClient, SupabaseClient } from "@supabase/supabase-js";
 export const DEFAULT_BRAND = (process.env.BRAND || "japan").trim();
 export const DEFAULT_BRAND_NAME = (process.env.BRAND_NAME || "일본스토리").trim();
 
-export const EMBED_MODEL = "gemini-embedding-001";
-export const EMBED_DIM = 1536;
-export const EMBED_TASK_DOCUMENT = "RETRIEVAL_DOCUMENT";
-export const EMBED_TASK_QUERY = "RETRIEVAL_QUERY";
 export const IMAGE_BUCKET = "chatbot-images";
 
 const DEFAULT_MODELS: Record<string, string> = {
@@ -91,6 +87,9 @@ export interface BotSettings {
   fallback_message: string;
   extra_rules: string;
   handoff?: HandoffConfig;
+  /** 임베딩 모델·방식 (011_embedding_model.sql). 없으면 gemini-embedding-001 — src/lib/embedding.ts */
+  embed_model?: string | null;
+  embed_style?: string | null;
   updated_at?: string;
 }
 

@@ -1,8 +1,4 @@
-import {
-  EMBED_DIM,
-  EMBED_MODEL,
-  EMBED_TASK_QUERY,
-} from "./supabase";
+import { DEFAULT_EMBED_MODEL, EMBED_DIM, embedRequest, EmbedProfile, styleFor } from "./embedding";
 import { estimateTokens, parseUsage, reportUsage, UsageKind } from "./usage";
 
 const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta";
@@ -86,6 +82,7 @@ async function geminiPost(
 
 /**
  * gemini-embedding-001은 3072가 아닌 차원에서 정규화되지 않은 벡터를 반환하므로 직접 L2 정규화한다.
+ * gemini-embedding-2는 이미 정규화해 주지만 다시 해도 같다.
  */
 function normalizeVector(vec: number[]): number[] {
   let sumSq = 0;
@@ -96,30 +93,22 @@ function normalizeVector(vec: number[]): number[] {
   return vec.map((x) => x / norm);
 }
 
+/** 질문을 임베딩한다. profile은 DB 설정(bot_settings.embed_model·embed_style) — 관리자 앱이 지식에 쓴 것과 같아야 한다. */
 export async function embedQuery(
   text: string,
   key: string,
-  deadline?: number
+  deadline?: number,
+  profile: EmbedProfile = { model: DEFAULT_EMBED_MODEL, style: styleFor(DEFAULT_EMBED_MODEL) }
 ): Promise<number[]> {
   if (!key) {
     throw new AIError(
       "Gemini API 키가 없습니다. 관리자 앱 [AI API 키] 화면에서 먼저 등록하세요."
     );
   }
-  const model = `models/${EMBED_MODEL}`;
   const data = await geminiPost(
-    `${model}:batchEmbedContents`,
+    `models/${profile.model}:batchEmbedContents`,
     key,
-    {
-      requests: [
-        {
-          model,
-          content: { parts: [{ text }] },
-          taskType: EMBED_TASK_QUERY,
-          outputDimensionality: EMBED_DIM,
-        },
-      ],
-    },
+    { requests: [embedRequest(text, "query", profile)] },
     20000,
     deadline
   );
@@ -128,7 +117,7 @@ export async function embedQuery(
   reportUsage({
     kind: "embed",
     provider: "gemini",
-    model: EMBED_MODEL,
+    model: profile.model,
     inputTokens: estimateTokens(text),
     outputTokens: 0,
     cachedTokens: 0,
