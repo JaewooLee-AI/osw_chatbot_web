@@ -24,8 +24,7 @@ const CURATED_TOURS = [
     desc: "벳푸만을 바라보는 인피니티 노천온천 '타나유'와 프리미엄 월드 다이닝 뷔페가 포함된 큐슈 대표 온천 리조트",
     price: "맞춤 견적 · 조석식 안내",
     question: "스기노이 호텔 소라관 석식 포함인가요?",
-    image:
-      "https://kkdnirublmowoujklhus.supabase.co/storage/v1/object/public/chatbot-images/japan/b14048631c26e8cf.jpg",
+    image: "/demo/suginoi.jpg",
   },
   {
     tag: "단독패키지 · 오사카·교토·고베",
@@ -33,8 +32,7 @@ const CURATED_TOURS = [
     desc: "4인 이상 가족·지인끼리 전용 차량과 베테랑 가이드가 함께하는 노쇼핑·노옵션 맞춤 단독 패키지",
     price: "3박 4일 · 인원별 요금 안내",
     question: "오사카 3박4일 4명이면 1인당 얼마예요?",
-    image:
-      "https://kkdnirublmowoujklhus.supabase.co/storage/v1/object/public/chatbot-images/japan/8588c8f2f9b5979d.jpg",
+    image: "/demo/osaka.jpg",
   },
   {
     tag: "골프여행 · 큐슈/시즈오카/나가사키",
@@ -42,8 +40,7 @@ const CURATED_TOURS = [
     desc: "벳푸·시즈오카·나가사키 엄선된 명문 골프장 라운딩과 온천 휴양을 동시에 즐기는 프라이빗 골프 여행",
     price: "2박 3일 / 3박 4일 맞춤 견적",
     question: "벳푸 골프여행 3박4일 4명 요금 얼마예요?",
-    image:
-      "https://kkdnirublmowoujklhus.supabase.co/storage/v1/object/public/chatbot-images/japan/b14048631c26e8cf.jpg",
+    image: "/demo/suginoi.jpg",
   },
 ];
 
@@ -53,7 +50,7 @@ export default function HomePage() {
     undefined
   );
   const [copied, setCopied] = useState<boolean>(false);
-  const [origin, setOrigin] = useState<string>("https://osw-chatbot-web.vercel.app");
+  const [origin, setOrigin] = useState<string>("");
 
   useEffect(() => {
     if (typeof window !== "undefined") {
