@@ -52,7 +52,7 @@ npm test            # 답변 규칙 테스트 (관리자 앱과 같은 공통 �
 
 1. GitHub 저장소에 프로젝트를 푸시하거나 Vercel CLI(`npx vercel`)를 실행합니다.
 2. Vercel 프로젝트 **Settings → Environment Variables**에 `.env`의 환경변수를 등록합니다:
-   - `SUPABASE_URL`: `https://kkdnirublmowoujklhus.supabase.co`
+   - `SUPABASE_URL`: `https://<프로젝트 ref>.supabase.co` (Supabase → Project Settings → API)
    - `SUPABASE_service_role`: `(service_role 키 값)`
    - `SUPABASE_annon`: `(anon 키 값 - 선택)`
 3. 배포가 완료되면 서울 리전(`icn1`, `vercel.json` 설정됨)에서 서버리스 API가 즉시 동작합니다.
